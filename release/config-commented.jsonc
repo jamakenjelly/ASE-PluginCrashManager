@@ -1,0 +1,25 @@
+{
+  // When a crash is detected (via the Global.ReportCrash hook), save the
+  // world before restarting so nothing since the last scheduled save is
+  // lost. Uses bForceWaitOnSaveToComplete so the save actually finishes
+  // and is on disk before the process gets killed and relaunched.
+  "SaveWorld": true,
+
+  // Automatically relaunches ShooterGameServer.exe (same command line) 10
+  // seconds after a crash is detected, then kills the crashed process.
+  // If false, the server just stays down after a crash - you'd need to
+  // restart it manually.
+  "ShouldRestart": true,
+
+  // Before relaunching, wait for the game's crash report to be fully written and copy it, with
+  // ShooterGame.log, into ShooterGame/Saved/CrashArchive/<date>_<time>/. Without this the crash
+  // report was often cut off, because the process was killed ten seconds after the crash.
+  "SaveCrashLogs": true,
+
+  // The longest to wait for the crash report to appear and stop growing, in seconds, after the
+  // ten-second head start. The restart happens as soon as it is complete, or when this runs out.
+  "CrashLogWaitSeconds": 30,
+
+  // How many crash archives to keep; the oldest are deleted.
+  "KeepCrashArchives": 30
+}

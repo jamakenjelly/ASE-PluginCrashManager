@@ -1,0 +1,7 @@
+{
+  "FullName": "Plugin Crash Manager",
+  "Description": "Detects server crashes, saves the world, and automatically restarts the server.",
+  "Version": 1.2,
+  "MinApiVersion": 3.56,
+  "Dependencies": []
+}
